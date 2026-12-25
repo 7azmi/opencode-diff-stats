@@ -1,6 +1,6 @@
 # opencode-diff-stats
 
-An OpenCode TUI plugin that keeps code-change metrics visible in every session.
+An OpenCode TUI plugin that keeps git code-change metrics visible in every session.
 
 ## What it shows
 
@@ -11,13 +11,12 @@ An OpenCode TUI plugin that keeps code-change metrics visible in every session.
 ```
 Changes 2 files
 +14 -3 · 238 lines
-M server.mjs     +12 -2  230L
-A bot/src/db.js  +2 -1   8L
+M server.mjs      +12 -2  230L
+A bot/src/db.js   +2 -1   8L
 ```
 
-In git repositories it reads the working tree diff (or branch/turn diff, see
-configuration). In folders that are not git repositories, it tracks files
-created or edited by OpenCode tools in the current session.
+The plugin reads git diffs only. If the current folder is not a git repository,
+it shows `not a git repo · run git init` instead of tracking non-git edits.
 
 ## Install
 
@@ -47,9 +46,8 @@ const SHOW_TOASTS = true
 
 Notes:
 
-- `current lines` counts all lines in the changed files (for non-git sessions,
-  files touched by tools in the current session).
-- Line counts use full-file patches for git diffs and actual files on disk for
-  non-git sessions.
+- `current lines` counts all lines in the changed files.
+- A clean git repository shows `+0 -0 no changes`. Committing or stashing resets
+  the working-tree metric; use `branch` or `turn` scope for committed changes.
 - The plugin listens to OpenCode events and local file changes, so metrics
   update live as files change.
